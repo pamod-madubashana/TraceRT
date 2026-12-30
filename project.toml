@@ -10,3 +10,48 @@ status = "released"
 [display]
 featured = false
 order = 7
+
+# Content of the project page on pamod.dev
+[page]
+tagline = "Watch the route to any host, hop by hop, on a world map"
+highlights = [
+  "Real-time traceroute on an interactive map",
+  "Latency, IP address and location for each hop",
+  "Built for Windows, macOS and Linux",
+]
+
+[[page.screenshots]]
+file = "screenshots/TraceRT.png"
+caption = "TraceRT"
+
+[[page.tabs]]
+title = "Getting started"
+body = """
+You need Node.js, Rust and Git.
+
+```bash
+npm install
+npm run dev
+```
+
+Locations come from the MaxMind GeoLite2 City database. The app can download it for you. Use `npm run tauri build` for a production build.
+"""
+
+[[page.tabs]]
+title = "Features"
+body = """
+- A world map of the route as it is traced
+- A network topology view
+- Latency, IP address and location for each hop
+- Private IP ranges are recognised and handled
+"""
+
+[[page.tabs]]
+title = "How it works"
+body = """
+1. You enter a target IP address or domain
+2. Rust runs the system's traceroute command
+3. Output is parsed line by line as it arrives
+4. Each IP address is looked up for its location
+5. The map and tables update in real time
+"""
